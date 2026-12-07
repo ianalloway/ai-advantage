@@ -23,7 +23,7 @@ type ResponseLike = {
   setHeader: (name: string, value: string) => void;
 };
 
-const API_VERSION = "2026-10-28.endive";
+const API_VERSION = "2026-11-18.endive";
 
 let stripeClient: Stripe | null = null;
 
