@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { STRIPE_API_VERSION as API_VERSION } from "../netlify/lib/stripe-api-version";
 import { getCurrentSiteUserFromEvent } from "../netlify/functions/_lib/auth-session";
 import { getEntitlementStore } from "../netlify/functions/_lib/entitlements";
 import { appendFunnelEvents } from "../netlify/lib/funnel";
@@ -20,7 +21,6 @@ type ResponseLike = {
   setHeader: (name: string, value: string) => void;
 };
 
-const API_VERSION = "2026-10-28.endive";
 const MODE_CONFIG: Record<CheckoutMode, { envKey: string; stripeMode: "payment" | "subscription"; label: string }> = {
   premium: {
     envKey: "STRIPE_PREMIUM_PRICE_ID",

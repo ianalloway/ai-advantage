@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { STRIPE_API_VERSION as API_VERSION } from "../netlify/lib/stripe-api-version";
 import { getCurrentSiteUserFromEvent } from "../netlify/functions/_lib/auth-session";
 import { hasCheckoutClaim } from "../netlify/lib/checkout-claim";
 import {
@@ -23,7 +24,6 @@ type ResponseLike = {
   setHeader: (name: string, value: string) => void;
 };
 
-const API_VERSION = "2026-10-28.endive";
 
 let stripeClient: Stripe | null = null;
 

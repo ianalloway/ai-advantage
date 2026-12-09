@@ -41,6 +41,10 @@ export default function DeskNav({ current }: { current: "/daily-picks" | "/leade
           <Link
             key={to}
             to={to}
+            // The label below is `hidden` under `sm` and the icon is aria-hidden,
+            // so without this the link has no accessible name on a phone at all:
+            // a screen reader announces an empty link for the whole desk nav.
+            aria-label={label}
             className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm text-zinc-500 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400/70"
           >
             <Icon className="h-4 w-4" aria-hidden="true" />
