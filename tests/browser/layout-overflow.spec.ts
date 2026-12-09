@@ -67,6 +67,62 @@ async function overflowReport(page: import('@playwright/test').Page) {
   });
 }
 
+/**
+ * Grid tracks wider than the grid's own box.
+ *
+ * This catches a quieter version of the same defect. A grid declaring only
+ * responsive columns (`md:grid-cols-2`) leaves a single `auto` track on mobile,
+ * and an `auto` track floors at its item's min-content width. When the overshoot
+ * is smaller than the page gutter the items spill past their container without
+ * the page ever scrolling, so the sideways-scroll check above stays green while
+ * the section sits visibly misaligned — two homepage grids were overhanging by
+ * 11px and 20px, the second leaving a 0px right gutter against a 20px left one.
+ *
+ * Tailwind's `grid-cols-1` is `repeat(1, minmax(0, 1fr))`, whose 0 floor is what
+ * keeps the track inside its container.
+ */
+async function gridTrackReport(page: import('@playwright/test').Page) {
+  return page.evaluate(() => {
+    const offenders: string[] = [];
+    for (const el of Array.from(document.querySelectorAll('*'))) {
+      const style = getComputedStyle(el);
+      if (style.display !== 'grid' && style.display !== 'inline-grid') continue;
+
+      const box = el.getBoundingClientRect().width;
+      if (box <= 0) continue;
+      const tracks = style.gridTemplateColumns
+        .split(' ')
+        .map((t) => Number.parseFloat(t))
+        .filter((n) => !Number.isNaN(n));
+      if (!tracks.length) continue;
+
+      const gap = Number.parseFloat(style.columnGap) || 0;
+      const total = tracks.reduce((a, b) => a + b, 0) + gap * (tracks.length - 1);
+      if (total <= box + 1.5) continue;
+
+      const cls = typeof el.className === 'string' ? el.className.slice(0, 80) : '';
+      offenders.push(
+        `div.${cls} — tracks total ${Math.round(total)}px inside a ${Math.round(box)}px box ` +
+          `(grid-template-columns: ${style.gridTemplateColumns})`,
+      );
+      if (offenders.length >= 5) break;
+    }
+    return offenders;
+  });
+}
+
+/**
+ * Widths measured on top of whatever the project supplies.
+ *
+ * The configured `mobile` project is Pixel 7, which is 412px wide — wider than
+ * the 390px of every current baseline iPhone, and wider than the 360px that is
+ * still the most common Android width. That gap is not academic: the two
+ * homepage grids fixed alongside this test overhung their container at 390px and
+ * fitted at 412px, so the suite's own mobile project could not see them. Pinning
+ * the narrow widths here keeps the check independent of project config.
+ */
+const NARROW_WIDTHS = [360, 390];
+
 for (const route of ROUTES) {
   test(`${route} does not scroll sideways`, async ({ page }) => {
     // The desk calls ESPN on mount. Block it so layout is measured against the
@@ -79,13 +135,34 @@ for (const route of ROUTES) {
     // Panels mount and measure after hydration; settle before asserting.
     await page.waitForTimeout(700);
 
-    const report = await overflowReport(page);
-    expect(
-      report.scrollWidth,
-      `${route} overflows horizontally (scrollWidth ${report.scrollWidth} > layout viewport ${report.viewport}; ` +
-        `window.innerWidth reports ${report.innerWidth}). ` +
-        `Unclipped elements past the edge:\n  ${report.culprits.join('\n  ') || '(none identified)'}`,
-    ).toBeLessThanOrEqual(report.viewport + 1);
+    const projectViewport = page.viewportSize();
+    const widths = [
+      ...(projectViewport ? [projectViewport.width] : []),
+      ...NARROW_WIDTHS.filter((w) => w !== projectViewport?.width),
+    ];
+
+    for (const width of widths) {
+      if (width !== projectViewport?.width) {
+        await page.setViewportSize({ width, height: projectViewport?.height ?? 900 });
+        await page.waitForTimeout(250);
+      }
+
+      const report = await overflowReport(page);
+      expect(
+        report.scrollWidth,
+        `${route} at ${width}px overflows horizontally (scrollWidth ${report.scrollWidth} > ` +
+          `layout viewport ${report.viewport}; window.innerWidth reports ${report.innerWidth}). ` +
+          `Unclipped elements past the edge:\n  ${report.culprits.join('\n  ') || '(none identified)'}`,
+      ).toBeLessThanOrEqual(report.viewport + 1);
+
+      const gridOffenders = await gridTrackReport(page);
+      expect(
+        gridOffenders,
+        `${route} at ${width}px has grid tracks wider than their container, so items overhang ` +
+          `their section even though the page itself does not scroll. Add a base \`grid-cols-1\` ` +
+          `to each:\n  ${gridOffenders.join('\n  ')}`,
+      ).toEqual([]);
+    }
   });
 }
 

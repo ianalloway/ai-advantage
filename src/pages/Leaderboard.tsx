@@ -102,7 +102,7 @@ function formatMarketAudit(game: LiveMarketGame) {
 
 function HistoryTable({ rows }: { rows: HistoricalExecutionLedgerEntry[] }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Settled ledger history">
       <table className="min-w-full text-sm">
         <thead>
           <tr className="border-b border-white/10 bg-black/20 text-left text-[11px] uppercase tracking-[0.24em] text-zinc-500">
@@ -617,7 +617,7 @@ export default function Leaderboard() {
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Ledger results by month">
               <table className="min-w-full text-sm">
                 <thead>
                   <tr className="border-b border-white/10 bg-black/20 text-left text-[11px] uppercase tracking-[0.24em] text-zinc-500">

@@ -822,7 +822,7 @@ Bet responsibly. This is model output, not a guarantee.`);
                     </div>
                   </div>
 
-                  <div className="overflow-x-auto">
+                  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Live market slate">
                     <table className="w-full min-w-[760px] text-left">
                       <thead className="bg-white/[0.018] text-[9px] font-semibold uppercase tracking-[0.16em] text-slate-400">
                         <tr>
@@ -1101,7 +1101,7 @@ Bet responsibly. This is model output, not a guarantee.`);
                     </p>
                   </div>
                 ) : (
-                  <div className="overflow-x-auto">
+                  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Execution board">
                     <table className="w-full min-w-[780px] text-left text-sm">
                       <thead className="bg-slate-950/50 text-[11px] uppercase tracking-[0.22em] text-slate-400">
                         <tr>
@@ -1445,7 +1445,7 @@ Bet responsibly. This is model output, not a guarantee.`);
               description="The live product points to the active model and Kelly repos first, with older analytics tools marked as archives instead of pretending every support repo is production-live."
             />
 
-            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
               {sportsStackRepos.map((repo) => (
                 <a
                   key={repo.name}
@@ -1782,7 +1782,7 @@ The report will show:
         </section>
 
         <section className="px-5 py-16">
-          <div className="mx-auto grid max-w-7xl gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+          <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
             <div>
               <SectionHeader
                 eyebrow="Updates"

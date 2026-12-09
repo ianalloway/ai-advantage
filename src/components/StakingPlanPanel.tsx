@@ -59,7 +59,7 @@ export default function StakingPlanPanel({ entries, bankroll = 1000, minSample =
           : `Replay needs ${minSample} settled bets before the differences mean anything. Shown for shape, not as a recommendation.`}
       </p>
 
-      <div className="mt-5 overflow-x-auto">
+      <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Staking plan comparison">
         <table className="min-w-full text-sm">
           <thead>
             <tr className="border-b border-white/10 text-left text-[11px] uppercase tracking-[0.18em] text-zinc-500">

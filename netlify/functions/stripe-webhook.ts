@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { STRIPE_API_VERSION as API_VERSION } from "../lib/stripe-api-version";
 import {
   getEntitlementStore,
   getHeader,
@@ -15,7 +16,6 @@ type NetlifyEvent = {
   isBase64Encoded?: boolean;
 };
 
-const API_VERSION = "2026-10-28.endive";
 
 let stripeClient: Stripe | null = null;
 

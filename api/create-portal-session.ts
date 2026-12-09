@@ -1,4 +1,5 @@
 import Stripe from "stripe";
+import { STRIPE_API_VERSION as API_VERSION } from "../netlify/lib/stripe-api-version";
 import { getCurrentSiteUserFromEvent } from "../netlify/functions/_lib/auth-session";
 import {
   findBestEntitlement,
@@ -21,7 +22,6 @@ type ResponseLike = {
   setHeader: (name: string, value: string) => void;
 };
 
-const API_VERSION = "2026-10-28.endive";
 
 function isConfigured(value: string | undefined, prefix: string) {
   return Boolean(value && value.startsWith(prefix) && !/your_|placeholder/i.test(value));
