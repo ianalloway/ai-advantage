@@ -691,24 +691,24 @@ Bet responsibly. This is model output, not a guarantee.`);
 
           <div className="relative mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
             <div className="mx-auto max-w-4xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#b9ff55]/30 bg-[#b9ff55]/[0.07] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b9ff55]">
+              <div className="desk-enter inline-flex items-center gap-2 rounded-full border border-[#b9ff55]/30 bg-[#b9ff55]/[0.07] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b9ff55]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#b9ff55] shadow-[0_0_10px_rgba(185,255,85,0.85)] motion-safe:animate-pulse" />
                 Execution-first sports intelligence
               </div>
 
-              <h1 className="mx-auto mt-6 max-w-4xl text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-white sm:text-5xl lg:text-[76px]">
+              <h1 className="desk-enter desk-enter-delay-1 mx-auto mt-6 max-w-4xl text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-white sm:text-5xl lg:text-[76px]">
                 Find the edge{" "}
                 <span className="bg-gradient-to-r from-[#b9ff55] via-[#8af0b4] to-[#5eead4] bg-clip-text text-transparent">
                   before the market moves.
                 </span>
               </h1>
 
-              <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+              <p className="desk-enter desk-enter-delay-2 mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
                 Live lines, model-backed probabilities, execution-adjusted edge, and quarter-Kelly stake
                 sizing — every call logged to a public proof ledger. NBA, NFL, MLB, and the FIFA World Cup.
               </p>
 
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="desk-enter desk-enter-delay-3 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Button
                   asChild
                   size="lg"
@@ -729,7 +729,7 @@ Bet responsibly. This is model output, not a guarantee.`);
                 </Button>
               </div>
 
-              <div className="mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+              <div className="desk-enter desk-enter-delay-4 mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
                 {["Quarter-Kelly sizing", "Public proof ledger", "60-second refresh", "No fabricated signals"].map(
                   (item, index) => (
                     <span key={item} className="flex items-center gap-3">
@@ -1109,7 +1109,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="live-desk" className="border-b border-white/10 px-5 py-16">
+        <section id="live-desk" className="relative px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <SectionHeader
@@ -1390,7 +1390,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="edge" className="border-b border-white/10 px-5 py-16">
+        <section id="edge" className="relative px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="The advertised edge"
@@ -1429,7 +1429,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="proof" className="border-b border-white/10 bg-slate-950/40 px-5 py-16">
+        <section id="proof" className="relative bg-slate-950/40 px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="Proof System"
@@ -1505,7 +1505,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="sports-stack" className="border-b border-white/10 px-5 py-16">
+        <section id="sports-stack" className="relative px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="Sports Stack"
@@ -1554,7 +1554,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="model-lab" className="border-b border-white/10 px-5 py-16">
+        <section id="model-lab" className="relative px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="Model Lab"
@@ -1671,7 +1671,7 @@ The report will show:
           </div>
         </section>
 
-        <section id="pricing" className="border-b border-white/10 bg-slate-950/40 px-5 py-16">
+        <section id="pricing" className="relative bg-slate-950/40 px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="Pricing"
@@ -1699,10 +1699,10 @@ The report will show:
                 </Button>
               </div>
 
-              <div className="rounded-xl border border-cyan-300/25 bg-cyan-300/[0.06] p-6 shadow-[0_24px_80px_rgba(34,211,238,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-[0_32px_96px_rgba(34,211,238,0.16)]">
+              <div className="relative rounded-xl border border-[#b9ff55]/35 bg-gradient-to-b from-[#b9ff55]/[0.09] to-cyan-300/[0.03] p-6 shadow-[0_28px_90px_rgba(185,255,85,0.12),0_0_0_1px_rgba(185,255,85,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_36px_110px_rgba(185,255,85,0.22),0_0_0_1px_rgba(185,255,85,0.3)] lg:-mt-2">
                 <div className="flex items-center justify-between">
                   <h3 className="text-2xl font-semibold text-white">{premiumPlan.name}</h3>
-                  <Badge className="border-cyan-300/30 bg-cyan-300/10 text-cyan-100">{premiumPlan.badge}</Badge>
+                  <Badge className="border-transparent bg-gradient-to-r from-[#b9ff55] to-[#5eead4] font-semibold text-[#06120a]">{premiumPlan.badge}</Badge>
                 </div>
                 <div className="mt-6 text-4xl font-semibold text-white">{formatPlanPrice(premiumPlan)}</div>
                 <div className="mt-2 text-sm text-slate-400">{premiumPlan.cadence}</div>
@@ -1715,13 +1715,13 @@ The report will show:
                   ))}
                 </ul>
                 <div className="mt-8 grid gap-3">
-                  <Button className="w-full bg-cyan-300 text-slate-950 hover:bg-cyan-200" onClick={() => void handleUpgrade("premium")}>
+                  <Button className="w-full bg-gradient-to-r from-[#b9ff55] to-[#4fe3c6] font-semibold text-[#06120a] shadow-[0_0_28px_rgba(185,255,85,0.3)] transition-all hover:from-[#c7ff78] hover:to-[#64e9cf] hover:shadow-[0_0_40px_rgba(185,255,85,0.45)]" onClick={() => void handleUpgrade("premium")}>
                     <Crown className="mr-2 h-4 w-4" />
                     Start {TRIAL_DAYS}-day trial
                   </Button>
                   <Button
                     variant="outline"
-                    className="w-full border-cyan-300/25 text-cyan-100 hover:bg-cyan-300/10"
+                    className="w-full border-[#b9ff55]/25 text-[#b9ff55] hover:bg-[#b9ff55]/10"
                     onClick={() => void handleUpgrade("annual")}
                     disabled={billingStatus ? !billingStatus.annualCheckoutReady : false}
                   >
