@@ -77,6 +77,14 @@
     animation-delay: 180ms;
   }
 
+  .desk-enter-delay-3 {
+    animation-delay: 270ms;
+  }
+
+  .desk-enter-delay-4 {
+    animation-delay: 360ms;
+  }
+
   .desk-row {
     box-shadow: inset 0 0 0 rgb(185 255 85 / 0);
     transition:

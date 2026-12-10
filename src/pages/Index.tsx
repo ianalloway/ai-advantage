@@ -186,10 +186,13 @@ function SectionHeader({
 }) {
   return (
     <div className="max-w-3xl">
-      <div className="text-xs font-semibold uppercase tracking-[0.28em] text-cyan-300/80">
-        {eyebrow}
+      <div className="flex items-center gap-3">
+        <span aria-hidden="true" className="h-px w-8 bg-gradient-to-r from-[#b9ff55] to-transparent" />
+        <div className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#b9ff55]">
+          {eyebrow}
+        </div>
       </div>
-      <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white md:text-5xl">
+      <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-white md:text-[44px] md:leading-[1.08]">
         {title}
       </h2>
       {description ? (
@@ -649,7 +652,7 @@ Bet responsibly. This is model output, not a guarantee.`);
               </Button>
             )}
             {hasPaidAccess ? (
-              <Button asChild size="sm" className="bg-white text-slate-950 hover:bg-slate-200">
+              <Button asChild size="sm" className="bg-gradient-to-r from-[#b9ff55] to-[#4fe3c6] font-semibold text-[#06120a] shadow-[0_0_26px_rgba(185,255,85,0.25)] transition-all hover:from-[#c7ff78] hover:to-[#64e9cf] hover:shadow-[0_0_36px_rgba(185,255,85,0.4)]">
                 <Link to="/daily-picks">
                   Open desk
                   <ChevronRight className="ml-1 h-3.5 w-3.5" />
@@ -658,7 +661,7 @@ Bet responsibly. This is model output, not a guarantee.`);
             ) : (
               <Button
                 size="sm"
-                className="bg-white text-slate-950 hover:bg-slate-200"
+                className="bg-gradient-to-r from-[#b9ff55] to-[#4fe3c6] font-semibold text-[#06120a] shadow-[0_0_26px_rgba(185,255,85,0.25)] transition-all hover:from-[#c7ff78] hover:to-[#64e9cf] hover:shadow-[0_0_36px_rgba(185,255,85,0.4)]"
                 onClick={() => void handleUpgrade("premium")}
               >
                 Open desk
@@ -677,6 +680,71 @@ Bet responsibly. This is model output, not a guarantee.`);
       </header>
 
       <main id="main-content">
+        {/* Hero statement — the confident first-impression band above the live desk. */}
+        <section className="relative isolate overflow-hidden border-b border-white/10 bg-[#05070d]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.15] [background-image:linear-gradient(rgba(148,163,184,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.12)_1px,transparent_1px)] [background-size:56px_56px] [mask-image:radial-gradient(ellipse_at_50%_-10%,black,transparent_72%)]"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute -top-48 left-1/2 h-[560px] w-[980px] -translate-x-1/2 rounded-full bg-[#b9ff55]/[0.10] blur-[130px]" />
+          <div aria-hidden="true" className="pointer-events-none absolute right-[-10%] top-10 h-[460px] w-[560px] rounded-full bg-cyan-400/[0.08] blur-[130px]" />
+
+          <div className="relative mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+            <div className="mx-auto max-w-4xl text-center">
+              <div className="desk-enter inline-flex items-center gap-2 rounded-full border border-[#b9ff55]/30 bg-[#b9ff55]/[0.07] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#b9ff55]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#b9ff55] shadow-[0_0_10px_rgba(185,255,85,0.85)] motion-safe:animate-pulse" />
+                Execution-first sports intelligence
+              </div>
+
+              <h1 className="desk-enter desk-enter-delay-1 mx-auto mt-6 max-w-4xl text-4xl font-bold leading-[1.04] tracking-[-0.04em] text-white sm:text-5xl lg:text-[76px]">
+                Find the edge{" "}
+                <span className="bg-gradient-to-r from-[#b9ff55] via-[#8af0b4] to-[#5eead4] bg-clip-text text-transparent">
+                  before the market moves.
+                </span>
+              </h1>
+
+              <p className="desk-enter desk-enter-delay-2 mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+                Live lines, model-backed probabilities, execution-adjusted edge, and quarter-Kelly stake
+                sizing — every call logged to a public proof ledger. NBA, NFL, MLB, and the FIFA World Cup.
+              </p>
+
+              <div className="desk-enter desk-enter-delay-3 mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                <Button
+                  asChild
+                  size="lg"
+                  className="group h-12 w-full gap-1.5 rounded-xl bg-gradient-to-r from-[#b9ff55] to-[#4fe3c6] px-7 text-sm font-semibold text-[#06120a] shadow-[0_0_44px_rgba(185,255,85,0.3)] transition-all hover:from-[#c7ff78] hover:to-[#64e9cf] hover:shadow-[0_0_56px_rgba(185,255,85,0.45)] sm:w-auto"
+                >
+                  <a href="#live-desk">
+                    Explore the live desk
+                    <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                  </a>
+                </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  size="lg"
+                  className="h-12 w-full rounded-xl border-white/15 bg-white/[0.03] px-7 text-sm font-semibold text-slate-200 transition-colors hover:bg-white/[0.07] hover:text-white sm:w-auto"
+                >
+                  <Link to="/leaderboard">See the proof ledger</Link>
+                </Button>
+              </div>
+
+              <div className="desk-enter desk-enter-delay-4 mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                {["Quarter-Kelly sizing", "Public proof ledger", "60-second refresh", "No fabricated signals"].map(
+                  (item, index) => (
+                    <span key={item} className="flex items-center gap-3">
+                      {index > 0 ? (
+                        <span aria-hidden="true" className="h-1 w-1 rounded-full bg-slate-700" />
+                      ) : null}
+                      {item}
+                    </span>
+                  ),
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section className="relative overflow-hidden border-b border-white/10 bg-[#05070d]">
           <div className="pointer-events-none absolute inset-0 opacity-[0.14] [background-image:linear-gradient(rgba(148,163,184,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(148,163,184,0.13)_1px,transparent_1px)] [background-size:42px_42px]" />
           <div className="pointer-events-none absolute -left-32 top-[-280px] h-[620px] w-[620px] rounded-full bg-[#b9ff55]/[0.045] blur-3xl" />
@@ -684,7 +752,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           <div className="relative mx-auto max-w-[1440px] px-4 py-5 sm:px-6 lg:px-8 lg:py-7">
             <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1fr)_380px]">
               <div className="min-w-0 space-y-4">
-                <article className="desk-enter overflow-hidden rounded-[14px] border border-[#b9ff55]/25 bg-[#09101a]/95 shadow-[0_30px_100px_rgba(0,0,0,0.3)]">
+                <article className="desk-enter overflow-hidden rounded-[16px] border border-[#b9ff55]/30 bg-[#09101a]/95 shadow-[0_30px_120px_rgba(0,0,0,0.45),0_0_60px_-12px_rgba(185,255,85,0.2)]">
                   <div className="p-5 sm:p-6">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-400">
@@ -702,14 +770,14 @@ Bet responsibly. This is model output, not a guarantee.`);
                       </span>
                     </div>
 
-                    <h1 className="mt-4 max-w-4xl text-3xl font-bold tracking-[-0.035em] text-white sm:text-4xl lg:text-[42px]">
+                    <h2 className="mt-4 max-w-4xl text-3xl font-bold tracking-[-0.035em] text-white sm:text-4xl lg:text-[42px]">
                       {featuredEntry?.eventLabel ??
                         (liveSlateError
                           ? "The market feed is unavailable"
                           : hasNoLines
                             ? "No lines right now"
                             : "The desk is passing the current slate")}
-                    </h1>
+                    </h2>
                     <div className="mt-2 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-cyan-200 sm:text-sm">
                       {featuredEntry
                         ? `${featuredEntry.recommendedSide} ${featuredEntry.summary.line} · ${featuredEntry.bookmaker ?? "Public consensus"}`
@@ -1041,7 +1109,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="live-desk" className="border-b border-white/10 px-5 py-16">
+        <section id="live-desk" className="relative px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <SectionHeader
@@ -1322,7 +1390,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="edge" className="border-b border-white/10 px-5 py-16">
+        <section id="edge" className="relative px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="The advertised edge"
@@ -1361,7 +1429,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="proof" className="border-b border-white/10 bg-slate-950/40 px-5 py-16">
+        <section id="proof" className="relative bg-slate-950/40 px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="Proof System"
@@ -1437,7 +1505,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="sports-stack" className="border-b border-white/10 px-5 py-16">
+        <section id="sports-stack" className="relative px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="Sports Stack"
@@ -1486,7 +1554,7 @@ Bet responsibly. This is model output, not a guarantee.`);
           </div>
         </section>
 
-        <section id="model-lab" className="border-b border-white/10 px-5 py-16">
+        <section id="model-lab" className="relative px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="Model Lab"
@@ -1603,7 +1671,7 @@ The report will show:
           </div>
         </section>
 
-        <section id="pricing" className="border-b border-white/10 bg-slate-950/40 px-5 py-16">
+        <section id="pricing" className="relative bg-slate-950/40 px-5 py-16 after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-[#b9ff55]/25 after:to-transparent">
           <div className="mx-auto max-w-7xl">
             <SectionHeader
               eyebrow="Pricing"
@@ -1631,10 +1699,10 @@ The report will show:
                 </Button>
               </div>
 
-              <div className="rounded-xl border border-cyan-300/25 bg-cyan-300/[0.06] p-6 shadow-[0_24px_80px_rgba(34,211,238,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-cyan-300/40 hover:shadow-[0_32px_96px_rgba(34,211,238,0.16)]">
+              <div className="relative rounded-xl border border-[#b9ff55]/35 bg-gradient-to-b from-[#b9ff55]/[0.09] to-cyan-300/[0.03] p-6 shadow-[0_28px_90px_rgba(185,255,85,0.12),0_0_0_1px_rgba(185,255,85,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_36px_110px_rgba(185,255,85,0.22),0_0_0_1px_rgba(185,255,85,0.3)] lg:-mt-2">
                 <div className="flex items-center justify-between">
                   <h3 className="text-2xl font-semibold text-white">{premiumPlan.name}</h3>
-                  <Badge className="border-cyan-300/30 bg-cyan-300/10 text-cyan-100">{premiumPlan.badge}</Badge>
+                  <Badge className="border-transparent bg-gradient-to-r from-[#b9ff55] to-[#5eead4] font-semibold text-[#06120a]">{premiumPlan.badge}</Badge>
                 </div>
                 <div className="mt-6 text-4xl font-semibold text-white">{formatPlanPrice(premiumPlan)}</div>
                 <div className="mt-2 text-sm text-slate-400">{premiumPlan.cadence}</div>
@@ -1647,13 +1715,13 @@ The report will show:
                   ))}
                 </ul>
                 <div className="mt-8 grid gap-3">
-                  <Button className="w-full bg-cyan-300 text-slate-950 hover:bg-cyan-200" onClick={() => void handleUpgrade("premium")}>
+                  <Button className="w-full bg-gradient-to-r from-[#b9ff55] to-[#4fe3c6] font-semibold text-[#06120a] shadow-[0_0_28px_rgba(185,255,85,0.3)] transition-all hover:from-[#c7ff78] hover:to-[#64e9cf] hover:shadow-[0_0_40px_rgba(185,255,85,0.45)]" onClick={() => void handleUpgrade("premium")}>
                     <Crown className="mr-2 h-4 w-4" />
                     Start {TRIAL_DAYS}-day trial
                   </Button>
                   <Button
                     variant="outline"
-                    className="w-full border-cyan-300/25 text-cyan-100 hover:bg-cyan-300/10"
+                    className="w-full border-[#b9ff55]/25 text-[#b9ff55] hover:bg-[#b9ff55]/10"
                     onClick={() => void handleUpgrade("annual")}
                     disabled={billingStatus ? !billingStatus.annualCheckoutReady : false}
                   >
