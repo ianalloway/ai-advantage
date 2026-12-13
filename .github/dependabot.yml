@@ -13,3 +13,15 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Grouped for the same reason npm is, plus a specific one. CodeQL refuses to
+    # run when its steps are on different versions ("Loaded a configuration file
+    # for version X, but running version Y"), and init and analyze are separate
+    # dependencies once each is pinned to its own commit SHA. Ungrouped, they
+    # arrive as separate PRs and `analyze` breaks in the window between them —
+    # which has now happened twice: #171 bumped init to 4.39.5 and left main red
+    # until #178 aligned analyze, then #173 bumped analyze to 4.39.6 on its own
+    # and broke it again the same way.
+    groups:
+      github-actions-all:
+        patterns:
+          - "*"
