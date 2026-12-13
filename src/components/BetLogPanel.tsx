@@ -88,7 +88,7 @@ export default function BetLogPanel({
       </div>
 
       {entries.length === 0 ? (
-        <p className="mt-3 text-xs leading-5 text-zinc-500">
+        <p className="mt-3 text-xs leading-5 text-zinc-400">
           {emptyHint ??
             "Log a bet from the board to track what you actually took. The desk ledger proves the picks; this tracks your tickets."}
         </p>
@@ -96,14 +96,14 @@ export default function BetLogPanel({
         <div className="mt-4 space-y-4">
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-xl border border-white/8 bg-black/25 p-2.5">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Record</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Record</div>
               <div className="mt-1 font-mono text-sm font-semibold text-white">
                 {summary.wins}-{summary.losses}
                 {summary.pending > 0 ? ` · ${summary.pending} open` : ""}
               </div>
             </div>
             <div className="rounded-xl border border-white/8 bg-black/25 p-2.5">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">ROI</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">ROI</div>
               <div
                 className={`mt-1 font-mono text-sm font-semibold ${
                   summary.roiPct >= 0 ? "text-emerald-300" : "text-red-300"
@@ -114,13 +114,13 @@ export default function BetLogPanel({
               </div>
             </div>
             <div className="rounded-xl border border-white/8 bg-black/25 p-2.5">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Open risk</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Open risk</div>
               <div className="mt-1 font-mono text-sm font-semibold text-sky-300">
                 ${summary.openRisk.toFixed(2)}
               </div>
             </div>
             <div className="rounded-xl border border-white/8 bg-black/25 p-2.5">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Beat close</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Beat close</div>
               <div className="mt-1 font-mono text-sm font-semibold text-cyan-200">
                 {summary.beatCloseRatePct !== undefined
                   ? `${summary.beatCloseRatePct.toFixed(0)}%`

@@ -52,15 +52,15 @@ export default function EdgeDecayPanel({ entries, minPerHalf = 20 }: EdgeDecayPa
         <>
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Earlier half</div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Earlier half</div>
               <div className="mt-1 font-mono text-xl font-semibold text-white">
                 {report.earlyRoiPct >= 0 ? "+" : ""}
                 {report.earlyRoiPct.toFixed(1)}%
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">{report.earlyWinRatePct.toFixed(0)}% win rate</div>
+              <div className="mt-1 text-[11px] text-zinc-400">{report.earlyWinRatePct.toFixed(0)}% win rate</div>
             </div>
             <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Recent half</div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Recent half</div>
               <div
                 className={`mt-1 font-mono text-xl font-semibold ${
                   report.recentRoiPct >= report.earlyRoiPct ? "text-emerald-300" : "text-amber-300"
@@ -69,10 +69,10 @@ export default function EdgeDecayPanel({ entries, minPerHalf = 20 }: EdgeDecayPa
                 {report.recentRoiPct >= 0 ? "+" : ""}
                 {report.recentRoiPct.toFixed(1)}%
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">{report.recentWinRatePct.toFixed(0)}% win rate</div>
+              <div className="mt-1 text-[11px] text-zinc-400">{report.recentWinRatePct.toFixed(0)}% win rate</div>
             </div>
             <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Difference</div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Difference</div>
               <div
                 className={`mt-1 font-mono text-xl font-semibold ${
                   report.deltaRoiPts >= 0 ? "text-emerald-300" : "text-red-300"
@@ -81,7 +81,7 @@ export default function EdgeDecayPanel({ entries, minPerHalf = 20 }: EdgeDecayPa
                 {report.deltaRoiPts >= 0 ? "+" : ""}
                 {report.deltaRoiPts.toFixed(1)} pts
               </div>
-              <div className="mt-1 text-[11px] text-zinc-500">p {report.pValue.toFixed(3)}</div>
+              <div className="mt-1 text-[11px] text-zinc-400">p {report.pValue.toFixed(3)}</div>
             </div>
           </div>
 
@@ -92,7 +92,7 @@ export default function EdgeDecayPanel({ entries, minPerHalf = 20 }: EdgeDecayPa
                 <div key={window.index} className="rounded-2xl border border-white/8 bg-white/[0.02] p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-mono text-zinc-300">{window.label}</span>
-                    <span className="text-zinc-500">
+                    <span className="text-zinc-400">
                       {window.wins}-{window.losses} ·{" "}
                       <span className={window.roiPct >= 0 ? "text-emerald-300" : "text-red-300"}>
                         {window.roiPct >= 0 ? "+" : ""}
@@ -114,7 +114,7 @@ export default function EdgeDecayPanel({ entries, minPerHalf = 20 }: EdgeDecayPa
         </>
       ) : null}
 
-      <p className="mt-4 text-xs leading-5 text-zinc-500">
+      <p className="mt-4 text-xs leading-5 text-zinc-400">
         Profit is one flat unit per bet at the recorded price, and the halves are compared with a two-proportion test
         rather than by eye — a drop has to be bigger than the noise this sample produces before it is called decay.
       </p>

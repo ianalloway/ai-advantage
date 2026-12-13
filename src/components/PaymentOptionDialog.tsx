@@ -86,7 +86,7 @@ export default function PaymentOptionDialog({
           </div>
         </div>
 
-        <div className="flex items-center justify-center gap-2 text-[10px] text-zinc-500">
+        <div className="flex items-center justify-center gap-2 text-[10px] text-zinc-400">
           <ShieldCheck className="h-3.5 w-3.5 text-zinc-400" />
           <span>Access is tied securely to your device session.</span>
         </div>

@@ -196,7 +196,7 @@ function AnimatedStat({ label, value, tone, icon: Icon }: {
     <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/[0.045] hover:shadow-lg">
       <Icon className={`h-4 w-4 ${tone}`} />
       <div className={`mt-3 text-3xl font-bold tabular-nums ${tone}`}>{animated}</div>
-      <div className="mt-1 text-sm text-zinc-500">{label}</div>
+      <div className="mt-1 text-sm text-zinc-400">{label}</div>
     </div>
   );
 }
@@ -266,7 +266,7 @@ function SlateSummary({ picks }: { picks: PickEntry[] }) {
         { label: "Total suggested stake", value: `$${summary.totalStake.toFixed(0)}`, tone: "text-yellow-300" },
       ].map((item) => (
         <div key={item.label} className="rounded-2xl border border-white/8 bg-white/[0.025] p-3 transition-all duration-300 hover:bg-white/[0.04]">
-          <div className="text-[10px] uppercase tracking-[0.22em] text-zinc-500">{item.label}</div>
+          <div className="text-[10px] uppercase tracking-[0.22em] text-zinc-400">{item.label}</div>
           <div className={`mt-1 text-xl font-bold tabular-nums ${item.tone}`}>{item.value}</div>
         </div>
       ))}
@@ -290,15 +290,15 @@ function ProfileContextCard({ bankroll, kellyFraction, riskLabel }: {
       </div>
       <div className="mt-4 space-y-3">
         <div className="flex items-center justify-between text-sm">
-          <span className="text-zinc-500">Bankroll</span>
+          <span className="text-zinc-400">Bankroll</span>
           <span className="font-semibold tabular-nums text-white">${bankroll.toLocaleString()}</span>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-zinc-500">Risk profile</span>
+          <span className="text-zinc-400">Risk profile</span>
           <Badge variant="outline" className="border-yellow-400/30 bg-yellow-400/10 text-yellow-200 text-xs">{riskLabel}</Badge>
         </div>
         <div className="flex items-center justify-between text-sm">
-          <span className="text-zinc-500">Kelly fraction</span>
+          <span className="text-zinc-400">Kelly fraction</span>
           <span className="font-semibold tabular-nums text-cyan-300">{(kellyFraction * 100).toFixed(0)}%</span>
         </div>
       </div>
@@ -536,7 +536,7 @@ function PickCard({
             </span>
           ) : null}
           {game.bookmaker ? (
-            <span className="text-xs text-zinc-500">via {game.bookmaker}</span>
+            <span className="text-xs text-zinc-400">via {game.bookmaker}</span>
           ) : null}
           <span
             className={`rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-[0.18em] ${
@@ -549,7 +549,7 @@ function PickCard({
             {getMarketAuditLabel(game)}
           </span>
         </div>
-        <div className="text-xs text-zinc-500">
+        <div className="text-xs text-zinc-400">
           {game.displayTime}
           {game.broadcast ? ` · ${game.broadcast}` : ""}
         </div>
@@ -587,7 +587,7 @@ function PickCard({
                         <img src={team.logo} alt={team.name} className="h-10 w-10 rounded-full bg-white/5 object-contain p-1" />
                       ) : null}
                       <div>
-                        <div className="text-xs uppercase tracking-[0.24em] text-zinc-500">{team.side}</div>
+                        <div className="text-xs uppercase tracking-[0.24em] text-zinc-400">{team.side}</div>
                         <div className="text-base font-semibold text-white">{team.name}</div>
                       </div>
                     </div>
@@ -617,13 +617,13 @@ function PickCard({
               <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4 sm:col-span-2">
                 <div className="flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-xs uppercase tracking-[0.24em] text-zinc-500">Draw</div>
+                    <div className="text-xs uppercase tracking-[0.24em] text-zinc-400">Draw</div>
                     <div className="text-base font-semibold text-white">Match drawn</div>
                   </div>
                   <div className="text-right">
                     <div className="font-mono text-xs text-sky-300">{formatOdds(game.odds!.drawMoneyline!)}</div>
                     {prediction.drawProb !== undefined ? (
-                      <div className="text-xs text-zinc-500">{formatProb(prediction.drawProb)} model</div>
+                      <div className="text-xs text-zinc-400">{formatProb(prediction.drawProb)} model</div>
                     ) : null}
                   </div>
                 </div>
@@ -633,17 +633,17 @@ function PickCard({
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3">
-              <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Spread</div>
+              <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Spread</div>
               <div className="mt-1 text-lg font-semibold text-white">
                 {game.odds?.spread !== undefined ? `${game.odds.spread > 0 ? "+" : ""}${game.odds.spread}` : "Pending"}
               </div>
             </div>
             <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3">
-              <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Total</div>
+              <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Total</div>
               <div className="mt-1 text-lg font-semibold text-white">{game.odds?.overUnder ?? "Pending"}</div>
             </div>
             <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3">
-              <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Model Lean</div>
+              <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Model Lean</div>
               <div className="mt-1 text-lg font-semibold text-brand-300">{prediction.predictedWinner}</div>
             </div>
           </div>
@@ -669,7 +669,7 @@ function PickCard({
           <div className={locked ? "blur-[6px]" : ""}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Recommended side</div>
+                <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Recommended side</div>
                 <div className="mt-1 text-2xl font-bold text-emerald-300">{prediction.predictedWinner}</div>
                 <div className="mt-1 font-mono text-sm text-zinc-400">Moneyline {formatOdds(winnerOdds)}</div>
               </div>
@@ -682,11 +682,11 @@ function PickCard({
 
             <div className="mt-5 grid grid-cols-3 gap-3">
               <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3">
-                <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Win probability</div>
+                <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Win probability</div>
                 <div className="mt-1 text-xl font-semibold text-white">{formatProb(winnerProb)}</div>
               </div>
               <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-3">
-                <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Raw edge</div>
+                <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Raw edge</div>
                 <div className={`mt-1 text-xl font-semibold ${winnerEdge >= 0 ? "text-emerald-300" : "text-red-300"}`}>
                   {formatEdge(winnerEdge)}
                 </div>
@@ -709,7 +709,7 @@ function PickCard({
                 </div>
                 <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                       {prediction.valueBet?.team ?? prediction.predictedWinner}
                     </div>
                     <div className="mt-1 font-mono text-sm font-semibold text-white">
@@ -717,13 +717,13 @@ function PickCard({
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Live price</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Live price</div>
                     <div className="mt-1 font-mono text-sm font-semibold text-sky-300">
                       {pathOdds.current !== undefined ? formatOdds(pathOdds.current) : "—"}
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Live edge</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Live edge</div>
                     <div
                       className={`mt-1 font-mono text-sm font-semibold ${
                         (liveSideEdge ?? 0) >= 0 ? "text-emerald-300" : "text-red-300"
@@ -733,7 +733,7 @@ function PickCard({
                     </div>
                   </div>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-zinc-500">
+                <p className="mt-2 text-xs leading-5 text-zinc-400">
                   {live.note} Priced off the lead and the clock — blind to possession, fouls and who has the ball.
                 </p>
               </div>
@@ -763,7 +763,7 @@ function PickCard({
                   Posted {game.odds?.spread !== undefined ? formatLine(-game.odds.spread) : "—"} · moneyline quotes{" "}
                   {formatLine(-consistency.moneylineImpliedSpread)}
                 </div>
-                <p className="mt-1.5 text-xs leading-5 text-zinc-500">{consistency.note}</p>
+                <p className="mt-1.5 text-xs leading-5 text-zinc-400">{consistency.note}</p>
               </div>
             ) : null}
 
@@ -777,19 +777,19 @@ function PickCard({
                 </div>
                 <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Posted</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Posted</div>
                     <div className="mt-1 font-mono text-sm font-semibold text-sky-300">
                       {formatOdds(fairSide.americanOdds)}
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Fair</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Fair</div>
                     <div className="mt-1 font-mono text-sm font-semibold text-cyan-200">
                       {formatOdds(fairSide.fairOdds)}
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Net edge</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Net edge</div>
                     <div
                       className={`mt-1 font-mono text-sm font-semibold ${
                         edgeSplit.clearsVig ? "text-emerald-300" : "text-red-300"
@@ -799,7 +799,7 @@ function PickCard({
                     </div>
                   </div>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-zinc-500">
+                <p className="mt-2 text-xs leading-5 text-zinc-400">
                   Model {formatProb(sideModelProb)} vs fair {formatProb(fairSide.fairProb)} on{" "}
                   {prediction.valueBet?.team ?? prediction.predictedWinner} — {formatEdge(edgeSplit.disagreementPts)}{" "}
                   disagreement, {edgeSplit.vigPts.toFixed(2)} pts of it eaten by the hold.
@@ -812,22 +812,22 @@ function PickCard({
 
             {inPoints.applicable ? (
               <div className="mt-4 rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-                <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">In points</div>
+                <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">In points</div>
                 <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Model</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Model</div>
                     <div className="mt-1 font-mono text-sm font-semibold text-emerald-300">
                       {formatLine(inPoints.modelPoints)}
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Market</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Market</div>
                     <div className="mt-1 font-mono text-sm font-semibold text-sky-300">
                       {inPoints.marketPoints !== undefined ? formatLine(inPoints.marketPoints) : "—"}
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Room</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Room</div>
                     <div
                       className={`mt-1 font-mono text-sm font-semibold ${
                         inPoints.marginOfSafetyPoints > 0.5
@@ -841,14 +841,14 @@ function PickCard({
                     </div>
                   </div>
                 </div>
-                <p className="mt-2 text-xs leading-5 text-zinc-500">{inPoints.note}</p>
+                <p className="mt-2 text-xs leading-5 text-zinc-400">{inPoints.note}</p>
               </div>
             ) : null}
 
             {totals?.applicable ? (
               <div className="mt-4 rounded-2xl border border-white/8 bg-white/[0.03] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Total</div>
+                  <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Total</div>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] ${
                       totals.side === "pass"
@@ -861,19 +861,19 @@ function PickCard({
                 </div>
                 <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Posted</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Posted</div>
                     <div className="mt-1 font-mono text-sm font-semibold text-sky-300">
                       {totals.postedTotal.toFixed(1)}
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Model</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Model</div>
                     <div className="mt-1 font-mono text-sm font-semibold text-white">
                       {totals.projectedTotal.toFixed(1)}
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-black/25 p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Edge</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Edge</div>
                     <div
                       className={`mt-1 font-mono text-sm font-semibold ${
                         totals.side === "pass" ? "text-zinc-400" : "text-emerald-300"
@@ -888,14 +888,14 @@ function PickCard({
                     ${totals.suggestedStake.toFixed(0)} suggested · {(totals.kellyPct * 100).toFixed(1)}% Kelly
                   </div>
                 ) : null}
-                <p className="mt-2 text-xs leading-5 text-zinc-500">{totals.note}</p>
+                <p className="mt-2 text-xs leading-5 text-zinc-400">{totals.note}</p>
               </div>
             ) : null}
 
             {linePath.length >= 2 ? (
               <div className="mt-4 rounded-2xl border border-white/8 bg-white/[0.03] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Open → close (ESPN)</div>
+                  <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Open → close (ESPN)</div>
                   <span
                     className={`rounded-full border px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.16em] ${
                       verdict === "beat"
@@ -912,7 +912,7 @@ function PickCard({
                 {closeProjection.recommendation !== "no-signal" && closeProjection.projectedCloseOdds !== undefined ? (
                   <div className="mt-3 rounded-xl border border-white/8 bg-black/25 p-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+                      <span className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                         Projected close
                       </span>
                       <span
@@ -927,12 +927,12 @@ function PickCard({
                     </div>
                     <div className="mt-1.5 font-mono text-xs text-cyan-200">
                       {formatOdds(closeProjection.projectedCloseOdds)}
-                      <span className="ml-2 text-zinc-500">
+                      <span className="ml-2 text-zinc-400">
                         {closeProjection.expectedClvPts > 0 ? "+" : ""}
                         {closeProjection.expectedClvPts.toFixed(1)} pts CLV
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[11px] leading-5 text-zinc-500">{closeProjection.rationale}</p>
+                    <p className="mt-1.5 text-[11px] leading-5 text-zinc-400">{closeProjection.rationale}</p>
                   </div>
                 ) : null}
                 <div className="mt-3 flex items-end gap-1">
@@ -948,7 +948,7 @@ function PickCard({
                           style={{ height }}
                           title={`${point.label} ${formatOdds(point.odds)}`}
                         />
-                        <div className="text-[10px] uppercase tracking-[0.14em] text-zinc-500">{point.label}</div>
+                        <div className="text-[10px] uppercase tracking-[0.14em] text-zinc-400">{point.label}</div>
                       </div>
                     );
                   })}
@@ -985,38 +985,38 @@ function PickCard({
                             ? `$${calibratedSizing.calibratedStake.toFixed(0)}`
                             : "No bet"}
                           {calibratedSizing.stakeDeltaPct !== 0 && calibratedSizing.stillPositive ? (
-                            <span className="ml-1.5 text-[11px] text-zinc-500">
+                            <span className="ml-1.5 text-[11px] text-zinc-400">
                               {calibratedSizing.stakeDeltaPct > 0 ? "+" : ""}
                               {calibratedSizing.stakeDeltaPct.toFixed(0)}%
                             </span>
                           ) : null}
                         </div>
                       </div>
-                      <p className="mt-1 text-xs leading-5 text-zinc-500">{calibratedSizing.note}</p>
+                      <p className="mt-1 text-xs leading-5 text-zinc-400">{calibratedSizing.note}</p>
                     </div>
                   ) : null}
                 </div>
                 {stress ? (
                   <div className="rounded-2xl border border-white/8 bg-black/25 p-4">
-                    <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-500">Kelly stress (MC)</div>
-                    <p className="mt-1 text-xs leading-5 text-zinc-500">
+                    <div className="text-[11px] uppercase tracking-[0.24em] text-zinc-400">Kelly stress (MC)</div>
+                    <p className="mt-1 text-xs leading-5 text-zinc-400">
                       {stress.paths.toLocaleString()} paths · 40 repeats at this price — variance honesty, not a promise.
                     </p>
                     <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                       <div className="rounded-xl border border-white/8 bg-white/[0.03] p-2">
-                        <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">p10</div>
+                        <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">p10</div>
                         <div className="mt-1 text-sm font-semibold text-red-300">${stress.p10Bankroll.toFixed(0)}</div>
                       </div>
                       <div className="rounded-xl border border-white/8 bg-white/[0.03] p-2">
-                        <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">p50</div>
+                        <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">p50</div>
                         <div className="mt-1 text-sm font-semibold text-white">${stress.p50Bankroll.toFixed(0)}</div>
                       </div>
                       <div className="rounded-xl border border-white/8 bg-white/[0.03] p-2">
-                        <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">p90</div>
+                        <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">p90</div>
                         <div className="mt-1 text-sm font-semibold text-emerald-300">${stress.p90Bankroll.toFixed(0)}</div>
                       </div>
                     </div>
-                    <div className="mt-2 text-xs text-zinc-500">
+                    <div className="mt-2 text-xs text-zinc-400">
                       Max path DD ~{stress.maxDrawdownPct}% · ruin proxy {stress.ruinRate}%
                     </div>
                   </div>
@@ -1564,7 +1564,7 @@ export default function DailyPicks() {
 
         <div className="grid gap-8 py-8 lg:grid-cols-[1.25fr_0.75fr] lg:items-end">
           <div>
-            <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+            <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-zinc-400">
               <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-3 py-1 text-emerald-300">
                 <Radar className="h-3.5 w-3.5" />
                 Live market board
@@ -1616,7 +1616,7 @@ export default function DailyPicks() {
                 value={[minExecEdge]}
                 onValueChange={(value) => setMinExecEdge(value[0] ?? 3)}
               />
-              <p className="mt-2 text-xs text-zinc-500">
+              <p className="mt-2 text-xs text-zinc-400">
                 Rebel-style filter on execution-adjusted edge. Value bets below the floor drop off; model leans stay when the floor is ≤3%.
               </p>
             </div>
@@ -1790,7 +1790,7 @@ export default function DailyPicks() {
                       </Badge>
                     </div>
                     {!hasPremiumBoard ? (
-                      <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-500">
+                      <div className="flex flex-wrap items-center gap-2 text-sm text-zinc-400">
                         <span>Execution sizing, stronger spots, and the rest of the slate</span>
                         <Button
                           size="sm"

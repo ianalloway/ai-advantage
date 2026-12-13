@@ -59,16 +59,16 @@ export default function CalibrationPanel({ entries, minSample = 20 }: Calibratio
 
       <div className="mt-5 grid gap-3 sm:grid-cols-4">
         <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Settled sample</div>
+          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Settled sample</div>
           <div className="mt-1 text-xl font-semibold text-white">{report.sample}</div>
         </div>
         <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Brier score</div>
+          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Brier score</div>
           <div className="mt-1 text-xl font-semibold text-white">{report.brierScore.toFixed(3)}</div>
-          <div className="mt-1 text-[11px] text-zinc-500">0.25 = coin flip</div>
+          <div className="mt-1 text-[11px] text-zinc-400">0.25 = coin flip</div>
         </div>
         <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Predicted vs actual</div>
+          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Predicted vs actual</div>
           <div className="mt-1 text-xl font-semibold text-white">
             {(report.avgPredicted * 100).toFixed(1)}% / {(report.actualRate * 100).toFixed(1)}%
           </div>
@@ -82,9 +82,9 @@ export default function CalibrationPanel({ entries, minSample = 20 }: Calibratio
           </div>
         </div>
         <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Calibration error</div>
+          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Calibration error</div>
           <div className="mt-1 text-xl font-semibold text-white">{report.expectedCalibrationError.toFixed(1)} pts</div>
-          <div className="mt-1 text-[11px] text-zinc-500">weighted bucket gap</div>
+          <div className="mt-1 text-[11px] text-zinc-400">weighted bucket gap</div>
         </div>
       </div>
 
@@ -97,7 +97,7 @@ export default function CalibrationPanel({ entries, minSample = 20 }: Calibratio
               <div key={bucket.label} className="rounded-2xl border border-white/8 bg-white/[0.02] p-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-mono text-zinc-300">{bucket.label} band</span>
-                  <span className="text-zinc-500">
+                  <span className="text-zinc-400">
                     {bucket.count} bet{bucket.count === 1 ? "" : "s"} ·{" "}
                     <span className={Math.abs(bucket.gapPts) <= 5 ? "text-emerald-300" : "text-amber-300"}>
                       {bucket.gapPts > 0 ? "+" : ""}
@@ -107,7 +107,7 @@ export default function CalibrationPanel({ entries, minSample = 20 }: Calibratio
                 </div>
                 <div className="mt-2 space-y-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="w-14 text-[10px] uppercase tracking-[0.14em] text-zinc-500">Model</span>
+                    <span className="w-14 text-[10px] uppercase tracking-[0.14em] text-zinc-400">Model</span>
                     <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
                       <div className="h-full rounded-full bg-cyan-300/70" style={{ width: `${predictedWidth}%` }} />
                     </div>
@@ -116,7 +116,7 @@ export default function CalibrationPanel({ entries, minSample = 20 }: Calibratio
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="w-14 text-[10px] uppercase tracking-[0.14em] text-zinc-500">Actual</span>
+                    <span className="w-14 text-[10px] uppercase tracking-[0.14em] text-zinc-400">Actual</span>
                     <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
                       <div className="h-full rounded-full bg-emerald-300/70" style={{ width: `${actualWidth}%` }} />
                     </div>
@@ -136,7 +136,7 @@ export default function CalibrationPanel({ entries, minSample = 20 }: Calibratio
         </div>
       )}
 
-      <p className="mt-4 text-xs leading-5 text-zinc-500">
+      <p className="mt-4 text-xs leading-5 text-zinc-400">
         Brier skill vs the base rate: {report.brierSkillScore >= 0 ? "+" : ""}
         {report.brierSkillScore.toFixed(3)} · log loss {report.logLoss.toFixed(3)}
         {report.skipped > 0 ? ` · ${report.skipped} row${report.skipped === 1 ? "" : "s"} skipped` : ""}

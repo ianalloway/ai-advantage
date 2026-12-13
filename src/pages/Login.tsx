@@ -123,7 +123,7 @@ export default function Login() {
             ) : (
               <>
                 <div className="mb-8">
-                  <p className="text-xs uppercase tracking-[0.22em] text-zinc-500 font-bold">Welcome back</p>
+                  <p className="text-xs uppercase tracking-[0.22em] text-zinc-400 font-bold">Welcome back</p>
                   <h2 className="mt-2 text-3xl font-black tracking-tight">Log in</h2>
                 </div>
 

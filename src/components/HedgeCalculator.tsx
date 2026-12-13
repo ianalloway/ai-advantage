@@ -84,7 +84,7 @@ export default function HedgeCalculator({
         </span>
       </button>
 
-      <p className="mt-2 text-xs leading-5 text-zinc-500">
+      <p className="mt-2 text-xs leading-5 text-zinc-400">
         Price a live ticket against the other side: the stake that equalises both branches, what the lock is worth, and
         whether taking it beats letting the model's edge run.
       </p>
@@ -99,7 +99,7 @@ export default function HedgeCalculator({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label htmlFor="hedge-entry-odds" className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+              <Label htmlFor="hedge-entry-odds" className="text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                 Entry odds
               </Label>
               <Input
@@ -114,7 +114,7 @@ export default function HedgeCalculator({
               />
             </div>
             <div>
-              <Label htmlFor="hedge-stake" className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+              <Label htmlFor="hedge-stake" className="text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                 Stake ($)
               </Label>
               <Input
@@ -130,7 +130,7 @@ export default function HedgeCalculator({
               />
             </div>
             <div>
-              <Label htmlFor="hedge-odds" className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+              <Label htmlFor="hedge-odds" className="text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                 Hedge odds
               </Label>
               <Input
@@ -145,7 +145,7 @@ export default function HedgeCalculator({
               />
             </div>
             <div>
-              <Label htmlFor="hedge-model-prob" className="text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+              <Label htmlFor="hedge-model-prob" className="text-[11px] uppercase tracking-[0.18em] text-zinc-400">
                 Model win %
               </Label>
               <Input
@@ -171,12 +171,12 @@ export default function HedgeCalculator({
             <>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-                  <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Full hedge stake</div>
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Full hedge stake</div>
                   <div className="mt-1 font-mono text-lg font-semibold text-white">{money(result.hedgeStake)}</div>
-                  <div className="mt-1 text-[11px] text-zinc-500">at {formatOdds(hedgeOdds)}</div>
+                  <div className="mt-1 text-[11px] text-zinc-400">at {formatOdds(hedgeOdds)}</div>
                 </div>
                 <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-                  <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Locked profit</div>
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Locked profit</div>
                   <div
                     className={`mt-1 font-mono text-lg font-semibold ${
                       result.lockedProfit >= 0 ? "text-emerald-300" : "text-red-300"
@@ -184,7 +184,7 @@ export default function HedgeCalculator({
                   >
                     {money(result.lockedProfit)}
                   </div>
-                  <div className="mt-1 text-[11px] text-zinc-500">{result.lockedRoi.toFixed(1)}% on total outlay</div>
+                  <div className="mt-1 text-[11px] text-zinc-400">{result.lockedRoi.toFixed(1)}% on total outlay</div>
                 </div>
               </div>
 
@@ -205,7 +205,7 @@ export default function HedgeCalculator({
                 />
                 <div className="mt-3 grid grid-cols-3 gap-2 text-center">
                   <div className="rounded-xl border border-white/8 bg-white/[0.03] p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Ticket wins</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Ticket wins</div>
                     <div
                       className={`mt-1 font-mono text-sm font-semibold ${
                         scaled.ifOriginalWins >= 0 ? "text-emerald-300" : "text-red-300"
@@ -215,7 +215,7 @@ export default function HedgeCalculator({
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-white/[0.03] p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Hedge wins</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Hedge wins</div>
                     <div
                       className={`mt-1 font-mono text-sm font-semibold ${
                         scaled.ifHedgeWins >= 0 ? "text-emerald-300" : "text-red-300"
@@ -225,7 +225,7 @@ export default function HedgeCalculator({
                     </div>
                   </div>
                   <div className="rounded-xl border border-white/8 bg-white/[0.03] p-2">
-                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Worst case</div>
+                    <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Worst case</div>
                     <div
                       className={`mt-1 font-mono text-sm font-semibold ${
                         scaled.worstCase >= 0 ? "text-emerald-300" : "text-red-300"
@@ -239,7 +239,7 @@ export default function HedgeCalculator({
 
               <div className="rounded-2xl border border-white/8 bg-black/25 p-3 text-xs leading-5 text-zinc-400">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="uppercase tracking-[0.18em] text-zinc-500">Lock vs ride</span>
+                  <span className="uppercase tracking-[0.18em] text-zinc-400">Lock vs ride</span>
                   <Badge variant="outline" className={verdictClasses(result.verdict)}>
                     {formatHedgeVerdict(result.verdict)}
                   </Badge>

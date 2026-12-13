@@ -105,7 +105,7 @@ function HistoryTable({ rows }: { rows: HistoricalExecutionLedgerEntry[] }) {
     <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Settled ledger history">
       <table className="min-w-full text-sm">
         <thead>
-          <tr className="border-b border-white/10 bg-black/20 text-left text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+          <tr className="border-b border-white/10 bg-black/20 text-left text-[11px] uppercase tracking-[0.24em] text-zinc-400">
             <th className="px-4 py-4">Seen</th>
             <th className="px-4 py-4">Game</th>
             <th className="px-4 py-4">Side</th>
@@ -121,11 +121,11 @@ function HistoryTable({ rows }: { rows: HistoricalExecutionLedgerEntry[] }) {
               <td className="px-4 py-4 text-zinc-400">{formatSeenAt(entry.lastSeenAt)}</td>
               <td className="px-4 py-4">
                 <div className="font-semibold text-white">{entry.eventLabel}</div>
-                <div className="mt-1 text-xs text-zinc-500">{entry.sportLabel} · {entry.bookmaker ?? "Market feed"}</div>
+                <div className="mt-1 text-xs text-zinc-400">{entry.sportLabel} · {entry.bookmaker ?? "Market feed"}</div>
               </td>
               <td className="px-4 py-4">
                 <div className="font-semibold text-brand-300">{entry.recommendedSide}</div>
-                <div className="mt-1 text-xs text-zinc-500">{entry.executionWindow}</div>
+                <div className="mt-1 text-xs text-zinc-400">{entry.executionWindow}</div>
               </td>
               <td className="px-4 py-4 font-mono text-white">{formatOdds(entry.entryOdds)}</td>
               <td className="px-4 py-4 font-semibold text-brand-300">{formatEdge(entry.executionAdjustedEdge)}</td>
@@ -420,7 +420,7 @@ export default function Leaderboard() {
 
         <div className="grid gap-8 py-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
           <div>
-            <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+            <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-zinc-400">
               <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/20 bg-brand-400/10 px-3 py-1 text-brand-300">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 Execution Board ledger
@@ -456,7 +456,7 @@ export default function Leaderboard() {
             <div className="mt-4 rounded-2xl border border-white/8 bg-black/20 p-4 font-mono text-xs text-zinc-300">
               score = exec edge x 4.8 + raw edge x 1.7 + confidence + Kelly + timing + market move + CLV - penalties
             </div>
-            <p className="mt-3 text-xs leading-5 text-zinc-500">
+            <p className="mt-3 text-xs leading-5 text-zinc-400">
               Positive CLV means the tracked number beat the close. No invented lifetime units. No anonymous avatars pretending to print money.
             </p>
           </div>
@@ -464,22 +464,22 @@ export default function Leaderboard() {
 
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05] hover:shadow-lg">
-            <div className="text-xs uppercase tracking-[0.24em] text-zinc-500">Tracked entries</div>
+            <div className="text-xs uppercase tracking-[0.24em] text-zinc-400">Tracked entries</div>
             <div className="mt-2 text-3xl font-black text-white">{stats.tracked}</div>
             <div className="mt-1 text-sm text-zinc-400">Current board rows with real prices and model support.</div>
           </div>
           <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05] hover:shadow-lg">
-            <div className="text-xs uppercase tracking-[0.24em] text-zinc-500">Average exec edge</div>
+            <div className="text-xs uppercase tracking-[0.24em] text-zinc-400">Average exec edge</div>
             <div className="mt-2 text-3xl font-black text-brand-300">{formatEdge(stats.avgExecEdge)}</div>
             <div className="mt-1 text-sm text-zinc-400">Adjusted for timing, price movement, and execution quality.</div>
           </div>
           <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05] hover:shadow-lg">
-            <div className="text-xs uppercase tracking-[0.24em] text-zinc-500">Average board score</div>
+            <div className="text-xs uppercase tracking-[0.24em] text-zinc-400">Average board score</div>
             <div className="mt-2 text-3xl font-black text-yellow-300">{stats.avgScore.toFixed(1)}</div>
             <div className="mt-1 text-sm text-zinc-400">A higher score means stronger execution context, not louder marketing.</div>
           </div>
           <div className="rounded-[24px] border border-white/10 bg-white/[0.03] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.05] hover:shadow-lg">
-            <div className="text-xs uppercase tracking-[0.24em] text-zinc-500">Beat-close rate</div>
+            <div className="text-xs uppercase tracking-[0.24em] text-zinc-400">Beat-close rate</div>
             <div className="mt-2 text-3xl font-black text-emerald-300">
               {stats.clvHitRate !== undefined ? `${stats.clvHitRate.toFixed(0)}%` : "Pending"}
             </div>
@@ -591,7 +591,7 @@ export default function Leaderboard() {
               </Button>
             ))}
           </div>
-          <div className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-500">
+          <div className="rounded-full border border-white/10 px-3 py-1 text-xs text-zinc-400">
             Ledger only lists entries that clear the current execution threshold.
           </div>
         </div>
@@ -620,7 +620,7 @@ export default function Leaderboard() {
             <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Ledger results by month">
               <table className="min-w-full text-sm">
                 <thead>
-                  <tr className="border-b border-white/10 bg-black/20 text-left text-[11px] uppercase tracking-[0.24em] text-zinc-500">
+                  <tr className="border-b border-white/10 bg-black/20 text-left text-[11px] uppercase tracking-[0.24em] text-zinc-400">
                     <th className="px-4 py-4">Game</th>
                     <th className="px-4 py-4">Side</th>
                     <th className="px-4 py-4">Entry</th>
@@ -638,7 +638,7 @@ export default function Leaderboard() {
                     <tr key={entry.id} className="border-b border-white/8 align-top transition-colors hover:bg-white/[0.03]">
                       <td className="px-4 py-4">
                         <div className="font-semibold text-white">{entry.eventLabel}</div>
-                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-zinc-500">
+                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-zinc-400">
                           <span>{entry.displayTime}</span>
                           <span>·</span>
                           <span>{entry.sportLabel}</span>
@@ -658,32 +658,32 @@ export default function Leaderboard() {
                       </td>
                       <td className="px-4 py-4">
                         <div className="font-semibold text-brand-300">{entry.recommendedSide}</div>
-                        <div className="mt-1 text-xs text-zinc-500">{entry.sideLocation} side vs {entry.opposingSide}</div>
+                        <div className="mt-1 text-xs text-zinc-400">{entry.sideLocation} side vs {entry.opposingSide}</div>
                       </td>
                       <td className="px-4 py-4 font-mono text-sm text-white">
                         <div>{formatOdds(entry.entryOdds)}</div>
-                        <div className="mt-1 text-xs text-zinc-500">Open {entry.openOdds !== undefined ? formatOdds(entry.openOdds) : "Pending"}</div>
-                        <div className="text-xs text-zinc-500">Close {entry.closeOdds !== undefined ? formatOdds(entry.closeOdds) : "Pending"}</div>
+                        <div className="mt-1 text-xs text-zinc-400">Open {entry.openOdds !== undefined ? formatOdds(entry.openOdds) : "Pending"}</div>
+                        <div className="text-xs text-zinc-400">Close {entry.closeOdds !== undefined ? formatOdds(entry.closeOdds) : "Pending"}</div>
                       </td>
                       <td className="px-4 py-4">
                         <div className="font-mono text-white">{(entry.modelProb * 100).toFixed(1)}%</div>
-                        <div className="mt-1 text-xs text-zinc-500">Implied {(entry.impliedProb * 100).toFixed(1)}%</div>
+                        <div className="mt-1 text-xs text-zinc-400">Implied {(entry.impliedProb * 100).toFixed(1)}%</div>
                       </td>
                       <td className="px-4 py-4 font-semibold text-emerald-300">{formatEdge(entry.rawEdge)}</td>
                       <td className="px-4 py-4">
                         <div className="font-semibold text-brand-300">{formatEdge(entry.executionAdjustedEdge)}</div>
-                        <div className="mt-1 text-xs text-zinc-500">Stake {formatStake(entry.suggestedStake)}</div>
+                        <div className="mt-1 text-xs text-zinc-400">Stake {formatStake(entry.suggestedStake)}</div>
                       </td>
                       <td className="px-4 py-4">
                         <div className="font-mono text-yellow-300">{entry.score.toFixed(1)}</div>
-                        <div className="mt-1 text-xs text-zinc-500">Kelly {(entry.kellyPct * 100).toFixed(1)}%</div>
+                        <div className="mt-1 text-xs text-zinc-400">Kelly {(entry.kellyPct * 100).toFixed(1)}%</div>
                       </td>
                       <td className="px-4 py-4 text-zinc-300">{entry.executionWindow}</td>
                       <td className="px-4 py-4">
                         <div className={`font-mono ${entry.closeLineValue !== undefined && entry.closeLineValue > 0 ? "text-emerald-300" : "text-zinc-300"}`}>
                           {formatClv(entry.closeLineValue)}
                         </div>
-                        <div className="mt-1 text-xs text-zinc-500">Open move {entry.openToCurrentDelta > 0 ? "+" : ""}{entry.openToCurrentDelta.toFixed(3)}</div>
+                        <div className="mt-1 text-xs text-zinc-400">Open move {entry.openToCurrentDelta > 0 ? "+" : ""}{entry.openToCurrentDelta.toFixed(3)}</div>
                       </td>
                       <td className="px-4 py-4">
                         <Badge variant="outline" className={getOutcomeClasses(entry.ledgerOutcome)}>

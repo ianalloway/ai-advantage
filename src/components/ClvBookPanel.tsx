@@ -34,9 +34,9 @@ function toneForBook(summary: ClvRollupSummary) {
 function MetricTile({ label, value, sub, tone }: { label: string; value: string; sub: string; tone: string }) {
   return (
     <div className="rounded-2xl border border-white/5 bg-black/20 p-3">
-      <p className="text-[10px] uppercase tracking-wider text-zinc-500">{label}</p>
+      <p className="text-[10px] uppercase tracking-wider text-zinc-400">{label}</p>
       <p className={`mt-1 font-mono text-lg font-black ${tone}`}>{value}</p>
-      <p className="mt-0.5 text-[11px] leading-tight text-zinc-500">{sub}</p>
+      <p className="mt-0.5 text-[11px] leading-tight text-zinc-400">{sub}</p>
     </div>
   );
 }
@@ -53,7 +53,7 @@ export default function ClvBookPanel({ entries }: { entries: ClvRollupEntry[] })
           <LineChart className={`h-4 w-4 ${tone.text}`} />
           <div>
             <h3 className="text-sm font-bold text-white">CLV book</h3>
-            <p className="text-[11px] text-zinc-500">Mean close-line value across today’s desk</p>
+            <p className="text-[11px] text-zinc-400">Mean close-line value across today’s desk</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -63,7 +63,7 @@ export default function ClvBookPanel({ entries }: { entries: ClvRollupEntry[] })
           <button
             type="button"
             aria-label={isOpen ? "Collapse CLV book" : "Expand CLV book"}
-            className="text-zinc-500 transition hover:text-white"
+            className="text-zinc-400 transition hover:text-white"
             onClick={() => setIsOpen((open) => !open)}
           >
             {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -73,7 +73,7 @@ export default function ClvBookPanel({ entries }: { entries: ClvRollupEntry[] })
 
       {isOpen ? (
         summary.sample === 0 ? (
-          <p className="mt-4 text-xs leading-5 text-zinc-500">
+          <p className="mt-4 text-xs leading-5 text-zinc-400">
             No picks on the filtered desk right now. This panel stays empty rather than inventing a CLV sample.
           </p>
         ) : (
