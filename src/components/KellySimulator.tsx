@@ -165,7 +165,7 @@ export default function KellySimulator() {
                   <TooltipProvider>
                     <Tooltip>
                       <TooltipTrigger>
-                        <HelpCircle className="h-3.5 w-3.5 text-zinc-500 hover:text-zinc-300" />
+                        <HelpCircle className="h-3.5 w-3.5 text-zinc-400 hover:text-zinc-300" />
                       </TooltipTrigger>
                       <TooltipContent className="bg-zinc-950 border-white/10 text-zinc-300 max-w-xs">
                         Your total dedicated betting bankroll for this model.
@@ -174,7 +174,7 @@ export default function KellySimulator() {
                   </TooltipProvider>
                 </label>
                 <div className="relative mt-1.5">
-                  <span className="absolute left-3 top-2.5 text-zinc-500 text-sm">$</span>
+                  <span className="absolute left-3 top-2.5 text-zinc-400 text-sm">$</span>
                   <Input
                     type="number"
                     value={bankroll || ""}
@@ -252,7 +252,7 @@ export default function KellySimulator() {
               <div className="rounded-2xl border border-white/5 bg-black/20 p-4">
                 <div className="flex justify-between items-center">
                   <div>
-                    <p className="text-[10px] uppercase tracking-wider text-zinc-500">Calculated Bet</p>
+                    <p className="text-[10px] uppercase tracking-wider text-zinc-400">Calculated Bet</p>
                     <div className="mt-1 flex items-baseline gap-2">
                       <span className="text-2xl font-black text-white">
                         {appliedKellyPct > 0 ? `${(appliedKellyPct * 100).toFixed(1)}%` : "0.0%"}
@@ -267,7 +267,7 @@ export default function KellySimulator() {
                   <Badge
                     variant="outline"
                     className={`text-[10px] border-white/10 ${
-                      appliedKellyPct > 0 ? "text-emerald-400 border-emerald-400/20 bg-emerald-400/5" : "text-zinc-500"
+                      appliedKellyPct > 0 ? "text-emerald-400 border-emerald-400/20 bg-emerald-400/5" : "text-zinc-400"
                     }`}
                   >
                     {appliedKellyPct > 0 ? "Positive Edge" : "No Advantage"}
@@ -291,7 +291,7 @@ export default function KellySimulator() {
                   <TrendingUp className="w-32 h-32 text-white" />
                 </div>
 
-                <div className="z-10 flex justify-between text-[10px] text-zinc-500 font-mono">
+                <div className="z-10 flex justify-between text-[10px] text-zinc-400 font-mono">
                   <span>Bet 0</span>
                   <span>100 Bets</span>
                 </div>

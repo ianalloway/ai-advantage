@@ -98,7 +98,7 @@ export default function SegmentBreakdown({ entries, minSample = 15 }: SegmentBre
                   />
                 </div>
 
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-zinc-500">
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-zinc-400">
                   <span>{row.unitsProfit >= 0 ? "+" : ""}{row.unitsProfit.toFixed(2)}u</span>
                   <span>win {row.winRatePct.toFixed(0)}%</span>
                   <span>avg edge {row.avgExecEdge.toFixed(1)}%</span>
@@ -111,7 +111,7 @@ export default function SegmentBreakdown({ entries, minSample = 15 }: SegmentBre
         </div>
       )}
 
-      <p className="mt-4 text-xs leading-5 text-zinc-500">
+      <p className="mt-4 text-xs leading-5 text-zinc-400">
         Profit is one flat unit per bet at the recorded price, so segments compare on equal terms rather than on
         whichever got the biggest stake. Anything under {report.minSample} settled bets is marked thin and kept out of
         the best/worst call.

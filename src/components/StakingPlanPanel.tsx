@@ -62,7 +62,7 @@ export default function StakingPlanPanel({ entries, bankroll = 1000, minSample =
       <div className="mt-5 overflow-x-auto" tabIndex={0} role="region" aria-label="Staking plan comparison">
         <table className="min-w-full text-sm">
           <thead>
-            <tr className="border-b border-white/10 text-left text-[11px] uppercase tracking-[0.18em] text-zinc-500">
+            <tr className="border-b border-white/10 text-left text-[11px] uppercase tracking-[0.18em] text-zinc-400">
               <th className="px-3 py-2 font-medium">Plan</th>
               <th className="px-3 py-2 text-right font-medium">Ending</th>
               <th className="px-3 py-2 text-right font-medium">Growth</th>
@@ -96,7 +96,7 @@ export default function StakingPlanPanel({ entries, bankroll = 1000, minSample =
                       </Badge>
                     ) : null}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-zinc-500">{result.description}</div>
+                  <div className="mt-0.5 text-[11px] text-zinc-400">{result.description}</div>
                 </td>
                 <td className="px-3 py-2.5 text-right font-mono text-zinc-200">
                   ${result.endingBankroll.toLocaleString(undefined, { maximumFractionDigits: 0 })}
@@ -118,7 +118,7 @@ export default function StakingPlanPanel({ entries, bankroll = 1000, minSample =
         </table>
       </div>
 
-      <p className="mt-4 text-xs leading-5 text-zinc-500">
+      <p className="mt-4 text-xs leading-5 text-zinc-400">
         Growth alone would crown whatever was most levered on a lucky run, so the highlighted plan has to grow faster
         without deepening the worst drawdown materially. Calibrated Kelly corrects each bet using only what had already
         settled before it — a correction fitted to the whole history would be betting with knowledge it never had, and

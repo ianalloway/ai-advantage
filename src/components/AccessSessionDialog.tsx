@@ -123,19 +123,19 @@ export default function AccessSessionDialog({
 
               <dl className="mt-4 space-y-2 text-sm text-zinc-300">
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-zinc-500">Email</dt>
+                  <dt className="text-zinc-400">Email</dt>
                   <dd>{currentAccount.email}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-zinc-500">Wallet</dt>
+                  <dt className="text-zinc-400">Wallet</dt>
                   <dd className="font-mono">{shorten(currentAccount.walletAddress)}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-zinc-500">Tx hash</dt>
+                  <dt className="text-zinc-400">Tx hash</dt>
                   <dd className="font-mono">{shorten(currentAccount.txHash, 10, 6)}</dd>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <dt className="text-zinc-500">Access window</dt>
+                  <dt className="text-zinc-400">Access window</dt>
                   <dd>{expiresText}</dd>
                 </div>
               </dl>
@@ -211,7 +211,7 @@ export default function AccessSessionDialog({
               />
             </div>
 
-            <p className="text-xs leading-relaxed text-zinc-500">
+            <p className="text-xs leading-relaxed text-zinc-400">
               This restores a crypto unlock previously verified on this device. The event pass still expires after its access window.
             </p>
 

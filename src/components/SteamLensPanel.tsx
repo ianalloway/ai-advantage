@@ -32,9 +32,9 @@ function toneForBook(summary: SteamDeskSummary) {
 function MetricTile({ label, value, sub, tone }: { label: string; value: string; sub: string; tone: string }) {
   return (
     <div className="rounded-2xl border border-white/5 bg-black/20 p-3">
-      <p className="text-[10px] uppercase tracking-wider text-zinc-500">{label}</p>
+      <p className="text-[10px] uppercase tracking-wider text-zinc-400">{label}</p>
       <p className={`mt-1 font-mono text-lg font-black ${tone}`}>{value}</p>
-      <p className="mt-0.5 text-[11px] leading-tight text-zinc-500">{sub}</p>
+      <p className="mt-0.5 text-[11px] leading-tight text-zinc-400">{sub}</p>
     </div>
   );
 }
@@ -51,7 +51,7 @@ export default function SteamLensPanel({ entries }: { entries: SteamDeskEntry[] 
           <Activity className={`h-4 w-4 ${tone.text}`} />
           <div>
             <h3 className="text-sm font-bold text-white">Steam lens</h3>
-            <p className="text-[11px] text-zinc-500">Open → now on each lean</p>
+            <p className="text-[11px] text-zinc-400">Open → now on each lean</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -61,7 +61,7 @@ export default function SteamLensPanel({ entries }: { entries: SteamDeskEntry[] 
           <button
             type="button"
             aria-label={isOpen ? "Collapse steam lens" : "Expand steam lens"}
-            className="text-zinc-500 transition hover:text-white"
+            className="text-zinc-400 transition hover:text-white"
             onClick={() => setIsOpen((open) => !open)}
           >
             {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -71,7 +71,7 @@ export default function SteamLensPanel({ entries }: { entries: SteamDeskEntry[] 
 
       {isOpen ? (
         summary.sample === 0 ? (
-          <p className="mt-4 text-xs leading-5 text-zinc-500">
+          <p className="mt-4 text-xs leading-5 text-zinc-400">
             No picks on the filtered desk right now. Steam stays blank rather than inventing opens.
           </p>
         ) : (

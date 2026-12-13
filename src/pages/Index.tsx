@@ -729,7 +729,7 @@ Bet responsibly. This is model output, not a guarantee.`);
                 </Button>
               </div>
 
-              <div className="desk-enter desk-enter-delay-4 mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+              <div className="desk-enter desk-enter-delay-4 mx-auto mt-10 flex max-w-4xl flex-wrap items-center justify-center gap-x-3 gap-y-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
                 {["Quarter-Kelly sizing", "Public proof ledger", "60-second refresh", "No fabricated signals"].map(
                   (item, index) => (
                     <span key={item} className="flex items-center gap-3">
@@ -987,7 +987,7 @@ Bet responsibly. This is model output, not a guarantee.`);
                         max={10000}
                         step={100}
                       />
-                      <div className="mt-2 flex justify-between font-mono text-[9px] text-slate-700">
+                      <div className="mt-2 flex justify-between font-mono text-[9px] text-slate-400">
                         <span>$100</span>
                         <span>$10,000</span>
                       </div>

@@ -122,7 +122,7 @@ export default function Signup() {
             ) : (
               <>
                 <div className="mb-8">
-                  <p className="text-xs uppercase tracking-[0.22em] text-zinc-500 font-bold">New account</p>
+                  <p className="text-xs uppercase tracking-[0.22em] text-zinc-400 font-bold">New account</p>
                   <h2 className="mt-2 text-3xl font-black tracking-tight">Sign up</h2>
                 </div>
 

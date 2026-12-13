@@ -46,7 +46,7 @@ export default function MarketBlendPanel({ entries, minSample = 40 }: MarketBlen
       {fit.usable ? (
         <>
           <div className="mt-5">
-            <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+            <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-zinc-400">
               <span>All price</span>
               <span>Fitted weight</span>
               <span>All model</span>
@@ -65,25 +65,25 @@ export default function MarketBlendPanel({ entries, minSample = 40 }: MarketBlen
 
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
             <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Model alone</div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Model alone</div>
               <div className="mt-1 font-mono text-lg font-semibold text-white">{fit.modelBrier.toFixed(4)}</div>
-              <div className="mt-1 text-[11px] text-zinc-500">Brier, lower is better</div>
+              <div className="mt-1 text-[11px] text-zinc-400">Brier, lower is better</div>
             </div>
             <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Price alone</div>
+              <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Price alone</div>
               <div className="mt-1 font-mono text-lg font-semibold text-white">{fit.marketBrier.toFixed(4)}</div>
-              <div className="mt-1 text-[11px] text-zinc-500">the number on the board</div>
+              <div className="mt-1 text-[11px] text-zinc-400">the number on the board</div>
             </div>
             <div className="rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.07] p-3">
               <div className="text-[10px] uppercase tracking-[0.18em] text-cyan-200/80">Blended</div>
               <div className="mt-1 font-mono text-lg font-semibold text-cyan-200">{fit.blendBrier.toFixed(4)}</div>
-              <div className="mt-1 text-[11px] text-zinc-500">at the fitted weight</div>
+              <div className="mt-1 text-[11px] text-zinc-400">at the fitted weight</div>
             </div>
           </div>
 
           {fit.holdoutSample > 0 ? (
             <div className="mt-4 rounded-2xl border border-white/8 bg-white/[0.02] p-4">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">
                 Held back: {fit.holdoutSample} rows the weight never saw
               </div>
               <div className="mt-2 grid grid-cols-3 gap-2 text-center font-mono text-[11px]">
@@ -98,7 +98,7 @@ export default function MarketBlendPanel({ entries, minSample = 40 }: MarketBlen
         </>
       ) : null}
 
-      <p className="mt-4 text-xs leading-5 text-zinc-500">
+      <p className="mt-4 text-xs leading-5 text-zinc-400">
         The market input is the break-even probability the posted price demands, margin included — so a weight of zero
         means defer to the price as it stands. This is a different question from calibration: that fixes a model running
         hot or cold, this asks how much the model's view is worth against the number the market is already quoting.

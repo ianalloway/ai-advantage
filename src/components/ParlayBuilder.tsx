@@ -43,7 +43,7 @@ export default function ParlayBuilder({ legs, bankroll, kellyFraction, onRemoveL
       </div>
 
       {legs.length === 0 ? (
-        <p className="mt-3 text-xs leading-5 text-zinc-500">
+        <p className="mt-3 text-xs leading-5 text-zinc-400">
           Add legs from the board to price a ticket. The desk multiplies the posted prices the way a book does, then
           shows what the compounded hold costs and whether the legs are better bet straight.
         </p>
@@ -57,7 +57,7 @@ export default function ParlayBuilder({ legs, bankroll, kellyFraction, onRemoveL
               >
                 <div className="min-w-0">
                   <div className="truncate text-xs font-semibold text-white">{leg.label}</div>
-                  <div className="font-mono text-[11px] text-zinc-500">
+                  <div className="font-mono text-[11px] text-zinc-400">
                     {formatOdds(leg.americanOdds)} · model {formatProb(leg.modelProb)}
                   </div>
                 </div>
@@ -65,7 +65,7 @@ export default function ParlayBuilder({ legs, bankroll, kellyFraction, onRemoveL
                   type="button"
                   aria-label={`Remove ${leg.label} from the parlay`}
                   onClick={() => onRemoveLeg(leg.id)}
-                  className="rounded-full p-1 text-zinc-500 transition-colors hover:bg-white/10 hover:text-white"
+                  className="rounded-full p-1 text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -81,18 +81,18 @@ export default function ParlayBuilder({ legs, bankroll, kellyFraction, onRemoveL
             <>
               <div className="grid grid-cols-2 gap-3">
                 <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-                  <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Ticket price</div>
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Ticket price</div>
                   <div className="mt-1 font-mono text-lg font-semibold text-sky-300">
                     {formatOdds(pricing.americanOdds)}
                   </div>
-                  <div className="mt-1 text-[11px] text-zinc-500">{pricing.decimalOdds.toFixed(2)}x payout</div>
+                  <div className="mt-1 text-[11px] text-zinc-400">{pricing.decimalOdds.toFixed(2)}x payout</div>
                 </div>
                 <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-                  <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Compounded hold</div>
+                  <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Compounded hold</div>
                   <div className="mt-1 font-mono text-lg font-semibold text-red-300">
                     {pricing.holdPct !== undefined ? `${pricing.holdPct.toFixed(1)}%` : "—"}
                   </div>
-                  <div className="mt-1 text-[11px] text-zinc-500">
+                  <div className="mt-1 text-[11px] text-zinc-400">
                     {pricing.legHoldPct !== undefined
                       ? `${pricing.legHoldPct.toFixed(1)}% per leg, ${pricing.legs}x`
                       : "no fair line on every leg"}

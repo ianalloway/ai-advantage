@@ -62,7 +62,7 @@ export default function SlateSimulationPanel({ positions, bankroll }: SlateSimul
         </span>
       </button>
 
-      <p className="mt-2 text-xs leading-5 text-zinc-500">
+      <p className="mt-2 text-xs leading-5 text-zinc-400">
         {hasSlate
           ? result.headline
           : "Size some positions on the board and this simulates what repeating them does to the bankroll."}
@@ -88,7 +88,7 @@ export default function SlateSimulationPanel({ positions, bankroll }: SlateSimul
           </div>
 
           <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-            <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+            <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-zinc-400">
               <span>p5 {money(result.p5)}</span>
               <span>p95 {money(result.p95)}</span>
             </div>
@@ -113,13 +113,13 @@ export default function SlateSimulationPanel({ positions, bankroll }: SlateSimul
 
           <div className="grid grid-cols-2 gap-2">
             <div className="rounded-xl border border-white/8 bg-black/25 p-2.5">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Typical worst drawdown</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Typical worst drawdown</div>
               <div className="mt-1 font-mono text-sm font-semibold text-amber-300">
                 {result.medianMaxDrawdownPct.toFixed(0)}%
               </div>
             </div>
             <div className="rounded-xl border border-white/8 bg-black/25 p-2.5">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Risk of ruin</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Risk of ruin</div>
               <div
                 className={`mt-1 font-mono text-sm font-semibold ${
                   result.riskOfRuinPct >= 1 ? "text-red-300" : "text-emerald-300"
@@ -129,11 +129,11 @@ export default function SlateSimulationPanel({ positions, bankroll }: SlateSimul
               </div>
             </div>
             <div className="rounded-xl border border-white/8 bg-black/25 p-2.5">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Nightly stake</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Nightly stake</div>
               <div className="mt-1 font-mono text-sm font-semibold text-white">{money(result.dailyStake)}</div>
             </div>
             <div className="rounded-xl border border-white/8 bg-black/25 p-2.5">
-              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-500">Nightly EV</div>
+              <div className="text-[10px] uppercase tracking-[0.16em] text-zinc-400">Nightly EV</div>
               <div
                 className={`mt-1 font-mono text-sm font-semibold ${
                   result.dailyEv >= 0 ? "text-emerald-300" : "text-red-300"
@@ -144,7 +144,7 @@ export default function SlateSimulationPanel({ positions, bankroll }: SlateSimul
             </div>
           </div>
 
-          <p className="text-[11px] leading-5 text-zinc-500">
+          <p className="text-[11px] leading-5 text-zinc-400">
             {result.paths.toLocaleString()} paths over {result.positions} sized{" "}
             {result.positions === 1 ? "position" : "positions"}, drawn through a shared market factor at an average
             correlation of {result.avgCorrelation.toFixed(2)}. Correlated bets lose together, so this spread is wider

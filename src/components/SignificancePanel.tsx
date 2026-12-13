@@ -57,21 +57,21 @@ export default function SignificancePanel({ entries, minSample = 25 }: Significa
 
       <div className="mt-5 grid gap-3 sm:grid-cols-4">
         <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Record</div>
+          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Record</div>
           <div className="mt-1 font-mono text-xl font-semibold text-white">
             {report.wins}-{report.losses}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">{report.winRatePct.toFixed(1)}% win rate</div>
+          <div className="mt-1 text-[11px] text-zinc-400">{report.winRatePct.toFixed(1)}% win rate</div>
         </div>
         <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Break-even needs</div>
+          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Break-even needs</div>
           <div className="mt-1 font-mono text-xl font-semibold text-cyan-200">
             {report.breakevenWinRatePct.toFixed(1)}%
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">at the prices taken</div>
+          <div className="mt-1 text-[11px] text-zinc-400">at the prices taken</div>
         </div>
         <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">Luck explains it</div>
+          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">Luck explains it</div>
           <div
             className={`mt-1 font-mono text-xl font-semibold ${
               report.significant ? "text-emerald-300" : "text-amber-300"
@@ -79,10 +79,10 @@ export default function SignificancePanel({ entries, minSample = 25 }: Significa
           >
             {(report.pValue * 100).toFixed(1)}%
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">of the time</div>
+          <div className="mt-1 text-[11px] text-zinc-400">of the time</div>
         </div>
         <div className="rounded-2xl border border-white/8 bg-black/25 p-3">
-          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+          <div className="text-[10px] uppercase tracking-[0.18em] text-zinc-400">
             {report.significant ? "Unit ROI" : "Bets still needed"}
           </div>
           <div className="mt-1 font-mono text-xl font-semibold text-white">
@@ -92,7 +92,7 @@ export default function SignificancePanel({ entries, minSample = 25 }: Significa
                 ? report.betsNeeded.toLocaleString()
                 : "—"}
           </div>
-          <div className="mt-1 text-[11px] text-zinc-500">
+          <div className="mt-1 text-[11px] text-zinc-400">
             {report.significant ? "per bet staked" : "at this rate"}
           </div>
         </div>
@@ -100,7 +100,7 @@ export default function SignificancePanel({ entries, minSample = 25 }: Significa
 
       {report.bets > 0 ? (
         <div className="mt-5 rounded-2xl border border-white/8 bg-white/[0.02] p-4">
-          <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+          <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.16em] text-zinc-400">
             <span>{report.wilsonLowerPct.toFixed(1)}%</span>
             <span>95% confidence range on the true win rate</span>
             <span>{report.wilsonUpperPct.toFixed(1)}%</span>
@@ -119,7 +119,7 @@ export default function SignificancePanel({ entries, minSample = 25 }: Significa
               />
             ) : null}
           </div>
-          <p className="mt-3 text-xs leading-5 text-zinc-500">
+          <p className="mt-3 text-xs leading-5 text-zinc-400">
             {breakevenInside
               ? "Break-even sits inside the range, so a true edge of zero is still consistent with this record."
               : report.winRatePct > report.breakevenWinRatePct
@@ -129,7 +129,7 @@ export default function SignificancePanel({ entries, minSample = 25 }: Significa
         </div>
       ) : null}
 
-      <p className="mt-4 text-xs leading-5 text-zinc-500">
+      <p className="mt-4 text-xs leading-5 text-zinc-400">
         The test is an exact one-sided binomial against the break-even rate the prices actually demand, not against a
         flat 52.4%. Pushes and pending rows carry no information and are excluded.
       </p>

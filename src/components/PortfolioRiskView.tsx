@@ -43,9 +43,9 @@ function toneForExposure(report: PortfolioRiskReport) {
 function MetricTile({ label, value, sub, tone }: { label: string; value: string; sub: string; tone: string }) {
   return (
     <div className="rounded-2xl border border-white/5 bg-black/20 p-3">
-      <p className="text-[10px] uppercase tracking-wider text-zinc-500">{label}</p>
+      <p className="text-[10px] uppercase tracking-wider text-zinc-400">{label}</p>
       <p className={`mt-1 font-mono text-lg font-black ${tone}`}>{value}</p>
-      <p className="mt-0.5 text-[11px] leading-tight text-zinc-500">{sub}</p>
+      <p className="mt-0.5 text-[11px] leading-tight text-zinc-400">{sub}</p>
     </div>
   );
 }
@@ -71,7 +71,7 @@ function ClusterBar({
     <div>
       <div className="flex items-center justify-between gap-2 text-xs">
         <span className="flex min-w-0 items-center gap-1.5">
-          <span className="shrink-0 rounded border border-white/10 px-1 py-0.5 text-[9px] uppercase tracking-wider text-zinc-500">
+          <span className="shrink-0 rounded border border-white/10 px-1 py-0.5 text-[9px] uppercase tracking-wider text-zinc-400">
             {DIMENSION_LABEL[dimension]}
           </span>
           <span className="truncate text-zinc-300">{label}</span>
@@ -136,7 +136,7 @@ export default function PortfolioRiskView({
           )}
           <div>
             <h3 className="text-sm font-bold text-white">Portfolio risk</h3>
-            <p className="text-[11px] text-zinc-500">Correlated exposure across the filtered desk</p>
+            <p className="text-[11px] text-zinc-400">Correlated exposure across the filtered desk</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -146,7 +146,7 @@ export default function PortfolioRiskView({
           <button
             type="button"
             aria-label={isOpen ? "Collapse portfolio risk" : "Expand portfolio risk"}
-            className="text-zinc-500 transition hover:text-white"
+            className="text-zinc-400 transition hover:text-white"
             onClick={() => setIsOpen((open) => !open)}
           >
             {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
@@ -156,7 +156,7 @@ export default function PortfolioRiskView({
 
       {isOpen ? (
         report.positions === 0 ? (
-          <p className="mt-4 text-xs leading-5 text-zinc-500">
+          <p className="mt-4 text-xs leading-5 text-zinc-400">
             No sized positions on the desk right now. Lower the execution-edge filter or wait for the next slate — this
             panel stays empty rather than inventing exposure.
           </p>
@@ -239,7 +239,7 @@ export default function PortfolioRiskView({
 
                 {visibleClusters.length > 0 ? (
                   <div className="mt-4">
-                    <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-500">
+                    <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-zinc-400">
                       <Layers className="h-3 w-3" />
                       Exposure buckets
                     </div>

@@ -459,7 +459,7 @@ export default function Profile() {
 
               <div className="mt-5 space-y-3 text-sm">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-zinc-500">Access tier</span>
+                  <span className="text-zinc-400">Access tier</span>
                   {hasPaidAccess ? (
                     <Badge variant="outline" className="border-emerald-400/30 bg-emerald-400/10 text-emerald-300">
                       {access.tier}
@@ -471,15 +471,15 @@ export default function Profile() {
                   )}
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-zinc-500">Source</span>
+                  <span className="text-zinc-400">Source</span>
                   <span className="text-zinc-200">{access.source}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-zinc-500">Site user</span>
+                  <span className="text-zinc-400">Site user</span>
                   <span className="text-zinc-200">@{siteUser.username}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-zinc-500">Profile status</span>
+                  <span className="text-zinc-400">Profile status</span>
                   <span className="inline-flex items-center gap-2 text-zinc-200">
                     <Check className="h-4 w-4 text-brand-300" />
                     {profile.displayName || profile.username ? "Account created" : "Needs setup"}
@@ -496,7 +496,7 @@ export default function Profile() {
                   <dl className="space-y-3 text-sm">
                     {accountSummary.map((item) => (
                       <div key={item.label} className="flex items-start justify-between gap-3">
-                        <dt className="text-zinc-500">{item.label}</dt>
+                        <dt className="text-zinc-400">{item.label}</dt>
                         <dd className="max-w-[13rem] text-right text-zinc-200">{item.value}</dd>
                       </div>
                     ))}
@@ -585,7 +585,7 @@ export default function Profile() {
                     }}
                   >
                     <div className="text-sm font-semibold text-white">Already paid?</div>
-                    <p className="mt-1 text-xs text-zinc-500">
+                    <p className="mt-1 text-xs text-zinc-400">
                       Enter the email you checked out with. We will send a one-time link that restores your access and,
                       if you are signed in, adds the purchase to this account.
                     </p>
@@ -627,7 +627,7 @@ export default function Profile() {
                     <div className="flex items-center justify-between gap-3">
                       <div>
                         <div className="text-sm font-semibold text-white">Edge alert email</div>
-                        <p className="mt-1 text-xs text-zinc-500">
+                        <p className="mt-1 text-xs text-zinc-400">
                           Hourly check vs ESPN PickCenter. Emails when exec edge clears your floor (max 1/day).
                         </p>
                       </div>
