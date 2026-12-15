@@ -101,17 +101,28 @@ export default function Profile() {
     const match = window.location.hash.match(/^#restore=([A-Za-z0-9_-]{43})$/);
     if (!match) return;
     window.history.replaceState({}, "", `${window.location.pathname}${window.location.search}`);
-    void previewPurchaseRestore(match[1]).then((preview) => {
-      if (preview.valid) {
-        setPendingRestore({ token: match[1], account: preview.account });
-      } else {
+    void previewPurchaseRestore(match[1])
+      .then((preview) => {
+        if (preview.valid) {
+          setPendingRestore({ token: match[1], account: preview.account });
+        } else {
+          toast({
+            title: "Restore link expired",
+            description: "That link was already used or has expired. Request a new one below.",
+            variant: "destructive",
+          });
+        }
+      })
+      // The token is stripped from the address bar above, so a failed check
+      // would otherwise leave an ordinary-looking profile page and no link to
+      // retry. Nothing was redeemed, so the emailed link still works.
+      .catch(() => {
         toast({
-          title: "Restore link expired",
-          description: "That link was already used or has expired. Request a new one below.",
+          title: "Could not check that restore link",
+          description: "Check your connection and open the link from your email again.",
           variant: "destructive",
         });
-      }
-    });
+      });
   }, [toast]);
 
   const hasPaidAccess = access.tier !== "free";
